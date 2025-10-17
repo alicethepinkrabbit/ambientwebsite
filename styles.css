@@ -1,0 +1,87 @@
+html, body { height: 100%; margin: 0; }
+
+.animation {
+  display: flex; 
+  height: 100vh; 
+}
+
+.animation > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.animation > * > div {
+  flex: 1;
+  animation: fade 10s infinite both;
+}
+
+.animation > * > div:nth-child(1)  { animation-delay: 0s; }
+.animation > * > div:nth-child(2)  { animation-delay: 1s; }
+.animation > * > div:nth-child(3)  { animation-delay: 2s; }
+.animation > * > div:nth-child(4)  { animation-delay: 3s; }
+.animation > * > div:nth-child(5)  { animation-delay: 4s; }
+.animation > * > div:nth-child(6)  { animation-delay: 5s; }
+.animation > * > div:nth-child(7)  { animation-delay: 6s; }
+.animation > * > div:nth-child(8)  { animation-delay: 7s; }
+.animation > * > div:nth-child(9)  { animation-delay: 8s; }
+.animation > * > div:nth-child(10) { animation-delay: 9s; }
+
+
+@keyframes fade {
+  0%   { background: rgb(191,122,155); filter: blur(100px); }
+  16%  { background: rgb(178,199,207); filter: blur(100px)}
+  22%  { background: rgb(107,16,71);   filter: blur(100px); }
+  56%  { background: rgb(102, 147, 237); filter: blur(100px);}
+  75%  { background: rgb(246,186,199); filter: blur(100px); }
+  100% { background: rgb(188, 29, 114);    filter: blur(100px); }
+}
+
+:root{
+  --bouquet-w: 160px;
+  --bouquet-h: 160px;
+  --speed-x: 5s;
+  --speed-y: 3s;
+}
+
+.floater{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.floater-x{
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--bouquet-w);
+  height: var(--bouquet-h);
+  animation: dvd-x var(--speed-x) linear infinite alternate;
+  will-change: transform;
+}
+
+.floater-y{
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  animation: dvd-y var(--speed-y) linear infinite alternate;
+  will-change: transform;
+}
+
+.bouquet{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,.25));
+}
+
+@keyframes dvd-x{
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw - var(--bouquet-w))); }
+}
+
+@keyframes dvd-y{
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(100vh - var(--bouquet-h))); }
+}
